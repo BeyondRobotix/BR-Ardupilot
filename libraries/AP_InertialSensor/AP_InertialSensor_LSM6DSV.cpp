@@ -50,6 +50,10 @@ namespace {
 #define LSM6DSV_ACCEL_LPF2_BW 0x20  // ODR/10 → 200 Hz @ 2 kHz ODR
 #endif
 
+// ---- Interface configuration register (R/W), not cleared by SW_RESET ----
+#define LSM6DSV_REG_IF_CFG                  0x03
+#define LSM6DSV_IF_CFG_I2C_I3C_DISABLE      (1U << 0)  // SPI only: I2C/I3C block off
+
 // ---- FIFO control registers (R/W) ----
 #define LSM6DSV_REG_FIFO_CTRL1              0x07  // FIFO watermark threshold [7:0]
 #define LSM6DSV_REG_FIFO_CTRL2              0x08  // FIFO watermark threshold [8], compression
@@ -312,6 +316,15 @@ bool AP_InertialSensor_LSM6DSV::hardware_init()
 
     for (uint8_t attempt = 0; attempt < LSM6DSV_INIT_MAX_TRIES; attempt++) {
         if (!check_whoami()) {
+            continue;
+        }
+
+        // with CS high the I2C/I3C block stays on and can decode traffic to
+        // other devices on a shared SPI bus as I2C, so turn it off first.
+        // Written only once WHO_AM_I matches, so a different IMU sharing the
+        // chip select is never written to
+        if (_dev->bus_type() == AP_HAL::Device::BUS_TYPE_SPI &&
+            !write_register(LSM6DSV_REG_IF_CFG, LSM6DSV_IF_CFG_I2C_I3C_DISABLE, true)) {
             continue;
         }
 

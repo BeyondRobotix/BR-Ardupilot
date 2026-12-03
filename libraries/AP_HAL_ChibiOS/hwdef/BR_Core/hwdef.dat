@@ -291,6 +291,9 @@ define HAL_IMUHEAT_P_DEFAULT 50
 define HAL_IMUHEAT_I_DEFAULT 0.07
 # heater off below 4.65V on 5V_Bus, back on above 5.0V (keeps CAN above 4.5V on weak USB)
 define HAL_HEATER_MIN_5V 4.65f
+# heater current shifts the internal BMM350 by (+2,+11,+19) mG at 100% duty
+# (bench measured with supply leads twisted; same flipped and on either USB)
+define HAL_HEATER_MAG_OFFSET {AP_HAL::Device::make_bus_id(AP_HAL::Device::BUS_TYPE_I2C,0,0x14,0x17),Vector3f(-2,-11,-19)}
 
 # LEDs
 define AP_NOTIFY_GPIO_LED_2_ENABLED 1

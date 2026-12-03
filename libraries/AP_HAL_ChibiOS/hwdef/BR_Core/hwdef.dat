@@ -176,19 +176,18 @@ PC6  TIM3_CH1 TIM3 PWM(8)  GPIO(57)
 
 # PWM outputs - AUX
 PC7  TIM3_CH2 TIM3 PWM(9)  GPIO(58)
-PB0  TIM3_CH3 TIM3 PWM(10) GPIO(59)
+# PWM 10 (PB0) and PWM 15 (PA0) are used as analog inputs, see ADC below
 # V1.6 hardware (PR-16): PWM 11 moved off PB1 (TIM3_CH4), a TT pin
 # that is not 5 V tolerant. The board reroutes PH12 (TIM5_CH3, FT,
 # ball R14), which drove PWM 17, to PWM 11's stack pin J105.73, so
 # PH12 is PWM 11 and output 17 is retired (J104.26 is NC). PI0 stays
 # PWM 18. PB1 and PA3 are unconnected on V1.6 and take the DEFAULTGPIO
-# state. PWM groups: 1-4 TIM1, 5-7 TIM2, 8-10 TIM3, 12-14 TIM4,
-# 11/15/16/18 TIM5.
+# state. PWM groups: 1-4 TIM1, 5-7 TIM2, 8-9 TIM3, 12-14 TIM4,
+# 11/16/18 TIM5.
 PH12 TIM5_CH3 TIM5 PWM(11) GPIO(60)
 PB7  TIM4_CH2 TIM4 PWM(12) GPIO(61)
 PD14 TIM4_CH3 TIM4 PWM(13) GPIO(62)
 PD15 TIM4_CH4 TIM4 PWM(14) GPIO(63)
-PA0  TIM5_CH1 TIM5 PWM(15) GPIO(64)
 PH11 TIM5_CH2 TIM5 PWM(16) GPIO(65)
 PI0  TIM5_CH4 TIM5 PWM(18) GPIO(67)
 
@@ -258,6 +257,10 @@ PC3  BATT5_CURRENT_SENS         ADC1 SCALE(1) ANALOG(5) # PWR_1_IN
 PF11 BATT6_CURRENT_SENS         ADC1 SCALE(1) ANALOG(6) # PWR_2_IN
 PA6  BATT7_CURRENT_SENS         ADC1 SCALE(1) ANALOG(7) # USB_PWR_LAYER
 PF13 BATT8_CURRENT_SENS         ADC2 SCALE(1) ANALOG(8) # USB_CARRIER
+
+# PWM 10 / PWM 15 output pins repurposed as 3.3V analog inputs
+PB0  PWM10_ADC                  ADC1 SCALE(1) ANALOG(10) # J13.10 / J15.30
+PA0  PWM15_ADC                  ADC1 SCALE(1) ANALOG(15) # J13.15 / J15.45
 
 # PWR_1/PWR_2 current monitors go on BATTA/BATTB (see defaults.parm),
 # leaving BATT-BATT9 free for real batteries

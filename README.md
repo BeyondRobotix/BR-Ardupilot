@@ -30,7 +30,6 @@ Build instructions are the same as upstream ArduPilot, see
 | Branch | Board (hwdef) | Description |
 |---|---|---|
 | `BR_CORE_HW_DEF_2-4.7.0` | `BR_Core` | BR Core hardware **V1.5** (boards in the field) on ArduPilot 4.7.0 (Plane-4.7.0 tag). Board ID `AP_HW_MATEKH743` (1013), matching the MatekH743 bootloader V1.5 boards ship with. PWM 11 on PB1 (TIM3). |
-| `BR_CORE_HW_DEF_V1.6-4.7.0` | `BR_Core` | BR Core hardware **V1.6** on ArduPilot 4.7.0. Board ID `AP_HW_BR_CORE` (1700): the board needs the V1.6 bootloader (`Tools/bootloaders/BR_Core_bl.bin` on this branch) flashed first. PWM 11 on PA3 (TIM15). |
 | `BR_CORE_V1.7` | `BR_Core` | BR Core hardware **V1.6/V1.7** on ArduPilot 4.7.3 (Plane-4.7.3 tag). Board ID `AP_HW_BR_CORE` (1700), with the bootloader in `Tools/bootloaders/BR_Core_bl.bin`. |
 | `BR_CORE_V1.7_PWM_ADC` | `BR_Core` | `BR_CORE_V1.7` with PWM 10 (PB0, J13.10 / J15.30) and PWM 15 (PA0, J13.15 / J15.45) turned into 3.3 V analog inputs, analog pins 10 and 15 (use them in e.g. `RSSI_ANA_PIN` or `BATTx_VOLT_PIN`). Those two PWM outputs are gone; the other outputs keep their numbers. |
 

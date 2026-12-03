@@ -31,6 +31,10 @@ extern const AP_HAL::HAL& hal;
 #define HAL_HEATER_GPIO_ON 1
 #endif
 
+#if defined(HAL_HEATER_MIN_5V) && !defined(HAL_HEATER_5V_HYST)
+#define HAL_HEATER_5V_HYST 0.35f
+#endif
+
 void AP_BoardConfig::set_imu_temp(float current)
 {
     int8_t target = heater.imu_target_temperature.get();
@@ -79,6 +83,23 @@ void AP_BoardConfig::set_imu_temp(float current)
     heater.temperature = heater.sum / heater.count;
     heater.sum = 0;
     heater.count = 0;
+
+#ifdef HAL_HEATER_MIN_5V
+    // hold the heater off while the 5V rail is weak (e.g. USB only
+    // power). Hysteresis must exceed the rail drop the heater causes
+    const float v5 = hal.analogin->board_voltage();
+    heater.v5_filt = is_zero(heater.v5_filt) ? v5 : heater.v5_filt + 0.3f * (v5 - heater.v5_filt);
+    const bool v5_ok = heater.v5_ok ?
+        (heater.v5_filt >= HAL_HEATER_MIN_5V) :
+        (heater.v5_filt >= HAL_HEATER_MIN_5V + HAL_HEATER_5V_HYST);
+    if (v5_ok != heater.v5_ok) {
+        heater.v5_ok = v5_ok;
+        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Heater %s: 5V %.2fV", v5_ok ? "on" : "off", double(heater.v5_filt));
+    }
+    if (!v5_ok) {
+        target = -1;
+    }
+#endif
 
     if (target < 0) {
         heater.output = 0;

@@ -308,6 +308,10 @@ private:
         uint32_t last_log_ms;
         float temperature;
         AP_Int8 imu_arming_temperature_margin_low;
+#ifdef HAL_HEATER_MIN_5V
+        float v5_filt;
+        bool v5_ok;
+#endif
     } heater;
 #endif
 

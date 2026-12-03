@@ -43,7 +43,9 @@ void AP_BoardConfig::set_imu_temp(float current)
     hal.util->set_imu_temp(current);
 
     if (target == -1) {
-        // nothing to do, make sure heater is left off
+        // nothing to do, make sure heater is left off. Zero the output
+        // too, as HAL_HEATER_MAG_OFFSET scales by it
+        heater.output = 0;
 #if defined(HAL_HEATER_GPIO_PIN)
         hal.gpio->write(HAL_HEATER_GPIO_PIN, !HAL_HEATER_GPIO_ON);
 #endif

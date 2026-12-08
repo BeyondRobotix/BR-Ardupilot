@@ -197,8 +197,11 @@ PJ2 PINIO1 OUTPUT GPIO(81) LOW
 PJ5 PINIO2 OUTPUT GPIO(82) LOW
 PJ6 PINIO3 OUTPUT GPIO(83) LOW
 
-# PWM voltage selector (HIGH = 5V, LOW = 3.3V)
-PI6 PWM_VOLT_SEL OUTPUT LOW GPIO(3)
+# PWM voltage selector for outputs 1-8: SEL of the FPF1320 mux (IC4) that
+# feeds the level shifter. HIGH = 3.3V, LOW = 5V (measured on a V1.6 board).
+# R92 pulls it high, so it starts HIGH here too: the outputs are at 3.3V,
+# the BRD_PWM_VOLT_SEL default, from reset until that parameter is applied.
+PI6 PWM_VOLT_SEL OUTPUT HIGH GPIO(3)
 define HAL_GPIO_PWM_VOLT_PIN 3
 define HAL_GPIO_PWM_VOLT_3v3 1
 

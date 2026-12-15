@@ -1,4 +1,4 @@
-# Beyond Robotix GNSS F10N CAN Node Bootloader
+# Bootloader for the Beyond Robotix GNSS + Compass Node (Pathfinder)
 
 # MCU class and specific type
 MCU STM32L431 STM32L431xx
@@ -20,8 +20,9 @@ FLASH_SIZE_KB 256
 APP_START_OFFSET_KB 4
 
 # ---------------------------------------------
-PB3 LED_BOOTLOADER OUTPUT LOW  # blue
-define HAL_LED_ON 0
+# blue LED, active high
+PB3 LED_BOOTLOADER OUTPUT LOW
+define HAL_LED_ON 1
 
 # enable CAN support
 PB8 CAN1_RX CAN1
@@ -47,9 +48,12 @@ define DMA_RESERVE_SIZE 0
 MAIN_STACK 0x800
 PROCESS_STACK 0x800
 
-# Add CS pins to ensure they are high in bootloader
+# hold the SPI chip selects high so the sensors stay off the bus
 PA4 MAG_CS CS
-PB2 SPARE_CS CS
+PA8 IMU_CS CS
+
+# hold the DAN-F10N out of reset
+PB2 GNSS_RST_N OUTPUT HIGH
 
 # debugger support
 PA13 JTMS-SWDIO SWD

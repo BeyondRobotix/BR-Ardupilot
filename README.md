@@ -52,9 +52,6 @@ commits across, rather than rebasing the old branch.
 | `GNSS-Compass-Periph-4.7.3` | `BR_GNSS_MAG` | `AP_Periph-4.7.3` | GNSS + Compass Node (STM32L431): u-blox DAN-F10N GNSS, RM3100 compass and optional IIM-42652 IMU. Board ID 4601. |
 | `Power-Module-Periph-4.7.3` | `BR_Core_PowerModule` | `AP_Periph-4.7.3` | BR Core Power Module (STM32L431): INA238 battery monitor with a 0.2 mOhm shunt. Board ID 4602. |
 
-The older branches `Micro-Node-hwdef-2` and `CAN-Node-Plus-Periph` were
-retired. Their last commits are kept as the tags `archive/Micro-Node-hwdef-2`
-and `archive/CAN-Node-Plus-Periph`.
 
 The Micro Node, CAN Node and CAN Node Plus ship with
 [BR_bootloader](https://github.com/BeyondRobotix/BR_bootloader), whether the node runs AP_Periph or Arduino DroneCAN, so either firmware can be

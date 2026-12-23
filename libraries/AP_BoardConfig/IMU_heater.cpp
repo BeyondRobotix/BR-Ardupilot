@@ -35,6 +35,11 @@ extern const AP_HAL::HAL& hal;
 #define HAL_HEATER_5V_HYST 0.35f
 #endif
 
+#if AP_HEATER_REQUIRE_BRICK_ENABLED
+// consecutive 10Hz samples needed to accept a change of power source
+#define HAL_HEATER_BRICK_DEBOUNCE 10
+#endif
+
 void AP_BoardConfig::set_imu_temp(float current)
 {
     int8_t target = heater.imu_target_temperature.get();
@@ -96,9 +101,28 @@ void AP_BoardConfig::set_imu_temp(float current)
         (heater.v5_filt >= HAL_HEATER_MIN_5V + HAL_HEATER_5V_HYST);
     if (v5_ok != heater.v5_ok) {
         heater.v5_ok = v5_ok;
-        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Heater %s: 5V %.2fV", v5_ok ? "on" : "off", double(heater.v5_filt));
+        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Heater %s: 5V %.2fV", v5_ok ? "allowed" : "off", double(heater.v5_filt));
     }
     if (!v5_ok) {
+        target = -1;
+    }
+#endif
+
+#if AP_HEATER_REQUIRE_BRICK_ENABLED
+    // hold the heater off unless a power module is supplying the board,
+    // so that it never runs from USB however good the USB supply is
+    const bool brick_valid = (hal.analogin->power_status_flags() &
+                              (MAV_POWER_STATUS_BRICK_VALID | MAV_POWER_STATUS_SERVO_VALID)) != 0;
+    if (brick_valid == heater.brick_ok) {
+        heater.brick_change_count = 0;
+    } else if (++heater.brick_change_count >= HAL_HEATER_BRICK_DEBOUNCE) {
+        heater.brick_change_count = 0;
+        heater.brick_ok = brick_valid;
+        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Heater %s: power module %s",
+                      brick_valid ? "allowed" : "off",
+                      brick_valid ? "supplying" : "not supplying");
+    }
+    if (!heater.brick_ok) {
         target = -1;
     }
 #endif

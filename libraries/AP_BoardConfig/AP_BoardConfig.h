@@ -312,6 +312,10 @@ private:
         float v5_filt;
         bool v5_ok;
 #endif
+#if AP_HEATER_REQUIRE_BRICK_ENABLED
+        uint8_t brick_change_count;
+        bool brick_ok;
+#endif
     } heater;
 #endif
 

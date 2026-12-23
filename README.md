@@ -34,7 +34,7 @@ All BR Core boards are on one branch, `BR-Core-4.7.3`, based on ArduPilot 4.7.3
 |---|---|---|
 | `BR_Core` | **V1.6/V1.7** | Board ID `AP_HW_BR_CORE` (1700). |
 | `BR_Core-PWM-ADC` | **V1.6/V1.7** | `BR_Core` with PWM 10 (PB0, J13.10 / J15.30) and PWM 15 (PA0, J13.15 / J15.45) turned into 3.3 V analog inputs, analog pins 10 and 15 (use them in e.g. `RSSI_ANA_PIN` or `BATTx_VOLT_PIN`). Those two PWM outputs are gone; the other outputs keep their numbers. Same board ID and bootloader as `BR_Core`. |
-| `BR_Core-V1.5` | **V1.5** (boards in the field) | Board ID `AP_HW_MATEKH743` (1013), matching the MatekH743 bootloader V1.5 boards ship with. PWM 11 on PB1 (TIM3), PWM 17 on PH12. |
+| `BR_Core-V1.5` | **V1.5** | Board ID `AP_HW_MATEKH743` (1013), matching the MatekH743 bootloader V1.5 boards ship with. PWM 11 on PB1 (TIM3), PWM 17 on PH12. |
 
 ### CAN / DroneCAN peripherals (AP_Periph)
 

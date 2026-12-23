@@ -1,0 +1,11 @@
+# BR Core V1.6/V1.7 with PWM 10 and PWM 15 used as 3.3V analog inputs.
+# Those two PWM outputs are gone, the others keep their numbers.
+# Same board ID and bootloader as BR_Core.
+
+include ../BR_Core/hwdef.dat
+
+USE_BOOTLOADER_FROM_BOARD BR_Core
+
+undef PB0 PA0
+PB0  PWM10_ADC                  ADC1 SCALE(1) ANALOG(10) # J13.10 / J15.30
+PA0  PWM15_ADC                  ADC1 SCALE(1) ANALOG(15) # J13.15 / J15.45

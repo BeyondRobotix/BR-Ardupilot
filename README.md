@@ -36,26 +36,6 @@ All BR Core boards are on one branch, `BR-Core-4.7.3`, based on ArduPilot 4.7.3
 | `BR_Core-PWM-ADC` | **V1.6/V1.7** | `BR_Core` with PWM 10 (PB0, J13.10 / J15.30) and PWM 15 (PA0, J13.15 / J15.45) turned into 3.3 V analog inputs, analog pins 10 and 15 (use them in e.g. `RSSI_ANA_PIN` or `BATTx_VOLT_PIN`). Those two PWM outputs are gone; the other outputs keep their numbers. Same board ID and bootloader as `BR_Core`. |
 | `BR_Core-V1.5` | **V1.5** (boards in the field) | Board ID `AP_HW_MATEKH743` (1013), matching the MatekH743 bootloader V1.5 boards ship with. PWM 11 on PB1 (TIM3), PWM 17 on PH12. |
 
-**`BR-Core-4.7.3` has not been tested on hardware yet.**
-
-It replaces these branches, which were retired. Their last commits are kept as
-tags, where the board is always called `BR_Core`:
-
-| Tag | Replaced by |
-|---|---|
-| `archive/BR_CORE_V1.7` (4.7.3) | `BR_Core` |
-| `archive/BR_CORE_V1.7_PWM_ADC` (4.7.3) | `BR_Core-PWM-ADC` |
-| `archive/BR_CORE_HW_DEF_2-4.7.0` (4.7.0) | `BR_Core-V1.5` |
-
-The uploader checks the board ID, so V1.6/V1.7 firmware won't load through the
-MatekH743 (1013) bootloader on V1.5 boards, and V1.5 firmware drives PWM 11 on
-the wrong pin on V1.6/V1.7 boards.
-
-`BR_Core-PWM-ADC` and `BR_Core-V1.5` include the `BR_Core` hwdef and list only
-their differences, so a fix to `BR_Core` reaches all three. When a new stable
-release lands, start a new `BR-Core-<version>` branch from its tag and
-cherry-pick the board commits across.
-
 ### CAN / DroneCAN peripherals (AP_Periph)
 
 The CAN node boards are built on the **latest stable ArduPilot release**,

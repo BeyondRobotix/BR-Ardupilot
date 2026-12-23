@@ -1,0 +1,17 @@
+# BR Core V1.5, the boards in the field. Only the differences from
+# V1.6/V1.7 (BR_Core) are here.
+
+include ../BR_Core/hwdef.dat
+
+# V1.5 boards ship with the MatekH743 bootloader (1013), and firmware is
+# only accepted for upload when its board ID matches
+undef APJ_BOARD_ID
+APJ_BOARD_ID AP_HW_MATEKH743
+
+# PWM 11 is on PB1, and PH12 is PWM 17
+undef PB1 PH12
+PB1  TIM3_CH4 TIM3 PWM(11) GPIO(60)
+PH12 TIM5_CH3 TIM5 PWM(17) GPIO(66)
+
+# the heater's effect on the compass was measured on V1.6/V1.7 only
+undef HAL_HEATER_MAG_OFFSET

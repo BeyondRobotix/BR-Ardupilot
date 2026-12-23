@@ -1,0 +1,6 @@
+# BR Core V1.5 bootloader, same as BR_Core apart from the board ID
+
+include ../BR_Core/hwdef-bl.dat
+
+undef APJ_BOARD_ID
+APJ_BOARD_ID AP_HW_MATEKH743

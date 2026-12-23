@@ -61,7 +61,7 @@ cherry-pick the board commits across.
 The CAN node boards are built on the **latest stable ArduPilot release**,
 currently `AP_Periph-4.7.3` (`d9c5097c3d`, the commit upstream's
 `AP_Periph-stable` tag points to). Each branch is that tag plus our board
-commits only, so they share one baseline. When a new stable release lands,
+commits and any fixes they need, so they share one baseline. When a new stable release lands,
 start a new `-<version>` branch from its tag and cherry-pick the board
 commits across, rather than rebasing the old branch.
 
@@ -69,14 +69,16 @@ commits across, rather than rebasing the old branch.
 |---|---|---|---|
 | `Micro-Node-Periph-4.7.3` | `BeyondRobotixM-Periph` | `AP_Periph-4.7.3` | Micro Node (STM32L431) AP_Periph firmware. Also runs on the CAN Node and the Node Development Board. |
 | `CAN-Node-Plus-Periph-4.7.3` | `BR_CANNodePlus` | `AP_Periph-4.7.3` | CAN Node Plus (STM32H723) AP_Periph firmware. |
+| `GNSS-Compass-Periph-4.7.3` | `BR_GNSS_MAG` | `AP_Periph-4.7.3` | GNSS + Compass Node (STM32L431): u-blox DAN-F10N GNSS, RM3100 compass and optional IIM-42652 IMU. Board ID 4601. |
+| `Power-Module-Periph-4.7.3` | `BR_Core_PowerModule` | `AP_Periph-4.7.3` | BR Core Power Module (STM32L431): INA238 battery monitor with a 0.2 mOhm shunt. Board ID 4602. |
 
 The older branches `Micro-Node-hwdef-2` and `CAN-Node-Plus-Periph` were
 retired. Their last commits are kept as the tags `archive/Micro-Node-hwdef-2`
 and `archive/CAN-Node-Plus-Periph`.
 
-Every CAN node ships with [BR_bootloader](https://github.com/BeyondRobotix/BR_bootloader),
-whether it runs AP_Periph or Arduino DroneCAN, so either firmware can be
-loaded over CAN. The hwdefs set `AP_BOOTLOADER_FLASHING_ENABLED 0`: AP_Periph
+The Micro Node, CAN Node and CAN Node Plus ship with
+[BR_bootloader](https://github.com/BeyondRobotix/BR_bootloader), whether the node runs AP_Periph or Arduino DroneCAN, so either firmware can be
+loaded over CAN. Their hwdefs set `AP_BOOTLOADER_FLASHING_ENABLED 0`: AP_Periph
 carries no ArduPilot bootloader and `FLASH_BOOTLOADER` can't overwrite ours.
 A build gives `AP_Periph.bin` only. The factory `.hex` is BR_bootloader at
 `0x08000000` plus that `.bin` at the app address (`0x0800A000` on the L431,
@@ -84,14 +86,17 @@ A build gives `AP_Periph.bin` only. The factory `.hex` is BR_bootloader at
 [BR-Flash-Test](https://github.com/BeyondRobotix/BR-Flash-Test) for the
 merge script.
 
+`BR_GNSS_MAG` and `BR_Core_PowerModule` use ArduPilot's AP_Bootloader instead,
+built from each board's `hwdef-bl.dat` and stored in `Tools/bootloaders/`.
+The app starts at `0x0800A000`.
+
 Other peripherals:
 
 | Branch | Board (hwdef) | Description |
 |---|---|---|
-| `GNSS-MAG-Combo` | `BR_GNSS_MAG`, `BR_GNSS_DAN_F10N`, `BR_Mag_RM3100` | Combined GNSS + magnetometer node. |
-| `BR_GNSS_DAN_F10N` | `BR_GNSS_DAN_F10N`, `BR_Mag_RM3100` | u-blox DAN-F10N GNSS node. |
-| `BR_MAG_RM3100` | `BR_Mag_RM3100` | RM3100 magnetometer node. |
-| `ArduinoDroneCAN-Bootloader` | `BeyondRobotixM` | **Obsolete.** Modified AP_Bootloader for the Arduino DroneCAN (Micro Node) board, May 2025. Replaced by BR_bootloader, which every CAN node now ships with. Don't use. |
+| `BR_GNSS_DAN_F10N` | `BR_GNSS_DAN_F10N`, `BR_Mag_RM3100` | u-blox DAN-F10N GNSS node, on 4.7.0-dev. |
+| `BR_MAG_RM3100` | `BR_Mag_RM3100` | RM3100 magnetometer node, on 4.7.0-dev. |
+| `ArduinoDroneCAN-Bootloader` | `BeyondRobotixM` | **Obsolete.** Modified AP_Bootloader for the Arduino DroneCAN (Micro Node) board, May 2025. Replaced by BR_bootloader. Don't use. |
 
 ### Features
 
